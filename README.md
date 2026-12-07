@@ -10,14 +10,14 @@ A 9-DOF flight simulation, CAD, state estimator, and control law for a small Win
 * **Ground Effect Coupling:** Models inverse-height (`h0 / h`) lift cushion stiffness (`Zh`) and pitch-down coupling (`Mh`) close to the water surface, and dynamic pressure scaling `(V_air / U0)^2`.
 * **Actuators:** Throttle (`[0, 1]`), differential/symmetric split tailerons (`±25°`), and dual vertical tail rudders (`±25°`).
 
-### Extended Kalman Filter: src/ekf.h
+### Extended Kalman Filter: `src/ekf.h`
 * 9 state
   * 100Hz IMU (p, q, r)
   * 50Hz pitot tube
   * 20Hz sonar
   * Uses the Joseph form covariance update for numerical stability.
 
-### 3. Flight Controllers (`src/lqr.h`, `src/pid.h`, `src/smc.h`)
+### Flight Controllers (`src/lqr.h`, `src/pid.h`, `src/smc.h`)
 * **Gain-Scheduled LQR + Integral Action (`lqr.h`):** Solves the Discrete-time Algebraic Riccati Equation (DARE) offline across a `4×4` speed (`10–25 m/s`) and height (`0.15–1.00 m`) grid, bilinearly interpolating feedback gains `K` and trim throttle in real time with clamped altitude/roll integrators.
 * **Cascaded PID (`pid.h`):** Outer altitude loop generating pitch commands for the inner symmetric taileron loop, paired with a speed PI throttle loop, differential taileron roll PID, and roll-rate-damped rudder coordination.
 * **Sliding Mode Control (`smc.h`):** Nonlinear equivalent control + `tanh` boundary-layer switching across throttle, coupled heave-pitch tailerons, roll tailerons, and yaw-roll rudder channels.
